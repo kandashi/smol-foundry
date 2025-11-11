@@ -1,40 +1,52 @@
-Hooks.once('init', async function() {
-    game.settings.register("smol-foundry", "actorSize", {
-        name: 'Entity Height',
-        scope: 'client',
-        type: Number,
-        default: 50,
-        config: true,
-        onChange: refresh
-    });
+const MODULE_ID = "smol-foundry";
 
-    game.settings.register("smol-foundry", "sceneSize", {
-        name: 'Scene Height',
-        scope: 'client',
-        type: Number,
-        default: 100,
-        config: true,
-        onChange: refresh
-    });
-    game.settings.register("smol-foundry", "compSize", {
-        name: 'Compendium Height',
-        scope: 'client',
-        type: Number,
-        default: 50,
-        config: true,
-        onChange: refresh
-    });
-});
-Hooks.on("changeSidebarTab", refresh)
+Hooks.once("init", registerSettings);
+Hooks.once("ready", refreshSidebarHeights);
+Hooks.on("changeSidebarTab", refreshSidebarHeights);
 
-function refresh(){
-    const AS = game.settings.get("smol-foundry", "actorSize")
-    const SS = game.settings.get("smol-foundry", "sceneSize")
-    const CS = game.settings.get("smol-foundry", "compSize")
-    document.querySelector("section#scenes").style.setProperty('--sidebar-scene-height', `${SS}px`);
-    document.documentElement.style.setProperty('--sidebar-item-height', `${AS}px`);
-    document.documentElement.style.setProperty('--SF-comp-height', `${CS}px`);
-    
+function registerSettings() {
+  game.settings.register(MODULE_ID, "actorSize", {
+    name: "Entity Height",
+    hint: "Adjust the vertical size of actor and item entries in the sidebar.",
+    scope: "client",
+    type: Number,
+    default: 50,
+    config: true,
+    onChange: refreshSidebarHeights
+  });
+
+  game.settings.register(MODULE_ID, "sceneSize", {
+    name: "Scene Height",
+    hint: "Adjust the vertical size of scene entries in the sidebar.",
+    scope: "client",
+    type: Number,
+    default: 100,
+    config: true,
+    onChange: refreshSidebarHeights
+  });
+
+  game.settings.register(MODULE_ID, "compSize", {
+    name: "Compendium Height",
+    hint: "Adjust the vertical size of compendium entries in the sidebar.",
+    scope: "client",
+    type: Number,
+    default: 50,
+    config: true,
+    onChange: refreshSidebarHeights
+  });
 }
 
+function refreshSidebarHeights() {
+  const actorSize = game.settings.get(MODULE_ID, "actorSize");
+  const sceneSize = game.settings.get(MODULE_ID, "sceneSize");
+  const compSize = game.settings.get(MODULE_ID, "compSize");
+
+  const scenesSection = document.querySelector("section#scenes");
+  if (scenesSection) {
+    scenesSection.style.setProperty("--sidebar-scene-height", `${sceneSize}px`);
+  }
+
+  document.documentElement?.style.setProperty("--sidebar-item-height", `${actorSize}px`);
+  document.documentElement?.style.setProperty("--SF-comp-height", `${compSize}px`);
+}
 
