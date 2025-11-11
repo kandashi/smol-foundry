@@ -1,13 +1,14 @@
 {
+  "id": "smol-foundry",
   "name": "smol-foundry",
   "title": "smol-foundry",
   "description": "",
   "version": "This is auto replaced",
-  "library": "false",
+  "library": false,
   "manifestPlusVersion": "1.0.0",
   "compatibility": {
     "minimum": "11",
-    "verified": "11"
+    "verified": "13"
   },
   "authors": [
     {
@@ -17,10 +18,10 @@
     }
   ],
   "scripts": [
-    "/scripts/condenser.js"
+    "scripts/condenser.js"
   ],
   "styles": [
-    "/styles/condenser.css"
+    "styles/condenser.css"
   ],
   "url": "This is auto replaced",
   "manifest": "This is auto replaced",
